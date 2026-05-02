@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["requiredParam"],
+  "properties": {
+    "requiredParam": {
+      "type": "string",
+      "description": "A required string parameter"
+    },
+    "optionalParam": {
+      "type": "string",
+      "default": "defaultValue",
+      "description": "An optional string with a default"
+    },
+    "listParam": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "A list of string values"
+    }
+  }
+}

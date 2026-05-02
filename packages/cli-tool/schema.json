@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["cliName"],
+  "properties": {
+    "cliName": {
+      "type": "string",
+      "description": "CLI command name in kebab-case (e.g. 'my-tool')"
+    },
+    "commands": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["init", "run", "status"],
+      "description": "Subcommands to scaffold (e.g. ['init','deploy','status','logs'])"
+    },
+    "language": {
+      "type": "string",
+      "enum": ["typescript", "javascript"],
+      "default": "typescript",
+      "description": "Implementation language"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "cli-tool",
+  "version": "1.0.0",
+  "description": "Scaffold a Node.js CLI tool with commander, config file management, and auto-update checking",
+  "tags": ["cli", "node", "commander", "typescript", "npm"],
+  "author": "promptforge-team"
+}

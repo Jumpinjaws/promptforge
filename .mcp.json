@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "promptforge": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp-server/dist/index.js"],
+      "env": {
+        "PROMPTFORGE_PACKAGES_DIR": "${CLAUDE_PLUGIN_ROOT}/packages"
+      }
+    }
+  }
+}

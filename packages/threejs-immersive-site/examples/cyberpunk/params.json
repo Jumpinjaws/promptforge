@@ -1,0 +1,6 @@
+{
+  "pages": ["Hero", "About", "Work", "Contact"],
+  "theme": "cyberpunk",
+  "colorScheme": "#00ff9f",
+  "projectName": "neon-portfolio"
+}

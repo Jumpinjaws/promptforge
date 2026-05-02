@@ -1,0 +1,7 @@
+{
+  "serviceName": "user-service",
+  "language": "typescript",
+  "framework": "fastify",
+  "authType": "jwt",
+  "resources": ["users", "sessions"]
+}

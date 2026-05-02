@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "promptforge",
+  "description": "Reusable generative prompt packages for Claude Code — scaffold entire project architectures on demand",
+  "owner": {
+    "name": "promptforge-team"
+  },
+  "plugins": [
+    {
+      "name": "promptforge",
+      "description": "Scaffold entire project architectures on demand. Run /forge run threejs-immersive-site, saas-dashboard, api-microservice, react-component-library, or cli-tool — and Claude builds the whole thing from a versioned, schema-validated prompt package.",
+      "author": {
+        "name": "promptforge-team"
+      },
+      "category": "development",
+      "source": {
+        "source": "github",
+        "repo": "your-username/promptforge"
+      },
+      "homepage": "https://github.com/your-username/promptforge"
+    }
+  ]
+}

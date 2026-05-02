@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["libraryName"],
+  "properties": {
+    "libraryName": {
+      "type": "string",
+      "description": "Library name in kebab-case for npm (e.g. 'my-ui-kit')"
+    },
+    "styling": {
+      "type": "string",
+      "enum": ["css-modules", "tailwind", "styled-components", "vanilla-css"],
+      "default": "css-modules",
+      "description": "Styling approach"
+    },
+    "components": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["Button", "Input", "Card", "Modal"],
+      "description": "Components to scaffold (e.g. ['Button','Input','Card','Badge'])"
+    }
+  }
+}

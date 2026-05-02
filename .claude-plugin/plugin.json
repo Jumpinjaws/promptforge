@@ -1,0 +1,11 @@
+{
+  "name": "promptforge",
+  "version": "0.1.0",
+  "description": "Reusable generative prompt packages for Claude Code — scaffold entire project architectures on demand",
+  "author": {
+    "name": "promptforge-team"
+  },
+  "repository": "https://github.com/your-org/promptforge",
+  "license": "MIT",
+  "keywords": ["prompts", "scaffolding", "mcp", "generative", "templates", "code-generation"]
+}

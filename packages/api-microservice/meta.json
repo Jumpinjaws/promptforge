@@ -1,0 +1,7 @@
+{
+  "name": "api-microservice",
+  "version": "1.0.0",
+  "description": "Scaffold a Node.js REST API microservice with authentication, request validation, error handling, Docker, and tests",
+  "tags": ["api", "rest", "node", "express", "fastify", "docker", "typescript", "microservice"],
+  "author": "promptforge-team"
+}

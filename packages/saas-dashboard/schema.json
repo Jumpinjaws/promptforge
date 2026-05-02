@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["appName", "features"],
+  "properties": {
+    "appName": {
+      "type": "string",
+      "description": "Application name (e.g. 'Acme Analytics')"
+    },
+    "features": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Dashboard sections/features (e.g. ['Overview','Users','Analytics','Billing','Settings'])"
+    },
+    "uiLibrary": {
+      "type": "string",
+      "enum": ["shadcn", "chakra", "mantine", "custom-tailwind"],
+      "default": "shadcn",
+      "description": "UI component library to use"
+    },
+    "authProvider": {
+      "type": "string",
+      "enum": ["none", "supabase", "clerk", "next-auth"],
+      "default": "none",
+      "description": "Authentication provider"
+    }
+  }
+}

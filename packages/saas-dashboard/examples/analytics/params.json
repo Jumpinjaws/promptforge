@@ -1,0 +1,6 @@
+{
+  "appName": "Acme Analytics",
+  "features": ["Overview", "Users", "Events", "Funnels", "Settings"],
+  "uiLibrary": "shadcn",
+  "authProvider": "none"
+}

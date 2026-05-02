@@ -1,0 +1,7 @@
+{
+  "name": "threejs-immersive-site",
+  "version": "1.0.0",
+  "description": "Scaffold a full Three.js immersive website with GSAP scroll animations, GPU-instanced particle systems, and shader-based section transitions",
+  "tags": ["three.js", "3d", "webgl", "animation", "vite", "typescript", "gsap"],
+  "author": "promptforge-team"
+}

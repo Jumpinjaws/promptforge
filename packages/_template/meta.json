@@ -1,0 +1,7 @@
+{
+  "name": "your-package-name",
+  "version": "1.0.0",
+  "description": "One sentence describing what this package scaffolds",
+  "tags": ["tag1", "tag2"],
+  "author": "your-github-handle"
+}

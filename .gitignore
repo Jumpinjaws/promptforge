@@ -1,0 +1,21 @@
+# Dependencies — installed by npm install
+node_modules/
+
+# Compiled output — rebuilt by npm run build
+mcp-server/dist/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+
+# Environment files — never commit secrets
+.env
+.env.local
+.env.*.local
+
+# Test coverage output
+coverage/

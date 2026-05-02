@@ -1,0 +1,7 @@
+{
+  "name": "saas-dashboard",
+  "version": "1.0.0",
+  "description": "Scaffold a React SaaS admin dashboard with sidebar navigation, charts, authentication layout, and dark/light mode",
+  "tags": ["react", "dashboard", "saas", "tailwind", "shadcn", "charts", "auth"],
+  "author": "promptforge-team"
+}

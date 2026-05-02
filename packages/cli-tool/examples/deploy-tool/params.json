@@ -1,0 +1,5 @@
+{
+  "cliName": "deplo",
+  "commands": ["init", "deploy", "status", "logs", "rollback"],
+  "language": "typescript"
+}

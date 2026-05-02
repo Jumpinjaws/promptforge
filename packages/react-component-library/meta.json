@@ -1,0 +1,7 @@
+{
+  "name": "react-component-library",
+  "version": "1.0.0",
+  "description": "Scaffold a React component library with Storybook, Vitest, TypeScript, and npm publish config",
+  "tags": ["react", "component-library", "storybook", "vite", "npm", "typescript"],
+  "author": "promptforge-team"
+}

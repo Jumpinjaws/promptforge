@@ -1,0 +1,5 @@
+{
+  "libraryName": "spark-ui",
+  "styling": "css-modules",
+  "components": ["Button", "Input", "Card", "Badge", "Modal"]
+}

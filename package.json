@@ -1,0 +1,14 @@
+{
+  "name": "promptforge",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["mcp-server"],
+  "scripts": {
+    "build": "npm run build --workspace=mcp-server",
+    "test": "npm run test --workspace=mcp-server",
+    "prepare": "[ -d mcp-server/src ] && npm run build || true"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

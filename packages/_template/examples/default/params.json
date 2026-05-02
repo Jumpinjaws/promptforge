@@ -1,0 +1,5 @@
+{
+  "requiredParam": "example-value",
+  "optionalParam": "custom-value",
+  "listParam": ["item1", "item2"]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["pages", "theme"],
+  "properties": {
+    "pages": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of page/section names (e.g. [\"Hero\",\"About\",\"Work\",\"Contact\"])"
+    },
+    "theme": {
+      "type": "string",
+      "enum": ["dark", "light", "cyberpunk", "minimal", "brutalist"],
+      "default": "dark",
+      "description": "Visual theme for the site"
+    },
+    "colorScheme": {
+      "type": "string",
+      "default": "#6366f1",
+      "description": "Primary accent color in hex (e.g. #6366f1)"
+    },
+    "projectName": {
+      "type": "string",
+      "default": "immersive-site",
+      "description": "npm package name / folder name for the project"
+    }
+  }
+}
