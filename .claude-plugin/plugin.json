@@ -5,7 +5,7 @@
   "author": {
     "name": "promptforge-team"
   },
-  "repository": "https://github.com/your-org/promptforge",
+  "repository": "https://github.com/Jumpinjaws/promptforge",
   "license": "MIT",
   "keywords": ["prompts", "scaffolding", "mcp", "generative", "templates", "code-generation"]
 }

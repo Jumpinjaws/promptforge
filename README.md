@@ -1,8 +1,34 @@
+<div align="center">
+
 # PromptForge
 
-> Reusable generative prompt packages for Claude Code — scaffold entire project architectures on demand.
+**Reusable generative prompt packages for Claude Code.**  
+One command. Entire project architectures — scaffolded instantly.
 
-Run `/forge run threejs-immersive-site pages='["Hero","Work","Contact"]' theme=cyberpunk` and watch Claude build a complete Three.js site with GPU particles, GSAP scroll, and shader transitions. In one command.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen)](package.json)
+[![MCP](https://img.shields.io/badge/MCP-1.29.0-purple)](mcp-server/package.json)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-orange)](https://claude.ai/code)
+
+</div>
+
+---
+
+<div align="center">
+  <img src="demo.svg" alt="PromptForge demo" width="720"/>
+</div>
+
+---
+
+## What is PromptForge?
+
+PromptForge is a **prompt package registry** for Claude Code. Each package is a versioned, schema-validated blueprint — a `prompt.md` template with typed `{{params}}` — that Claude executes to scaffold an entire project.
+
+```
+/forge run threejs-immersive-site pages='["Hero","Work","Contact"]' theme=cyberpunk
+```
+
+Claude builds the whole thing: Three.js scene graph, GPU-instanced particles, GSAP scroll animations, GLSL shaders, Vite config, and TypeScript types. From one command.
 
 ---
 
@@ -10,35 +36,28 @@ Run `/forge run threejs-immersive-site pages='["Hero","Work","Contact"]' theme=c
 
 ### Claude Code Plugin (Recommended)
 
-Install PromptForge as a native Claude Code plugin — adds the `/forge` command, a smart agent, an auto-activating skill, and the MCP server automatically:
-
 ```
-# Add the PromptForge marketplace
-/plugin marketplace add your-username/promptforge
-
-# Install the plugin
+/plugin marketplace add Jumpinjaws/promptforge
 /plugin install promptforge@promptforge
 ```
 
-Restart Claude Code, enable the **promptforge** plugin in Settings → Plugins, then:
+Restart Claude Code → Settings → Plugins → enable **promptforge**.
 
 ```
 /forge list
 ```
 
-### One-Line Local Install
+### One-Line Install
 
 ```bash
-git clone https://github.com/your-username/promptforge
+git clone https://github.com/Jumpinjaws/promptforge
 cd promptforge
 bash scripts/install-local.sh
 ```
 
-Restart Claude Code and enable the **promptforge** plugin in Settings → Plugins.
+Restart Claude Code → enable **promptforge** plugin → `/forge list`.
 
 ### MCP Server Only
-
-Add PromptForge as a standalone MCP server (no plugin layer):
 
 ```bash
 claude mcp add promptforge -- node /path/to/promptforge/mcp-server/dist/index.js
@@ -46,58 +65,100 @@ claude mcp add promptforge -- node /path/to/promptforge/mcp-server/dist/index.js
 
 ---
 
-## Usage
+## Packages
 
-```
-/forge list                                               # browse all packages
-/forge search 3d                                          # search by keyword
-/forge info threejs-immersive-site                        # see parameter schema
-/forge run threejs-immersive-site pages='["Hero","About","Work"]' theme=cyberpunk
-/forge run saas-dashboard appName="Acme" features='["Overview","Users","Billing"]'
-/forge run api-microservice serviceName=user-service authType=jwt
-/forge run react-component-library libraryName=spark-ui
-/forge run cli-tool cliName=deplo commands='["init","deploy","status"]'
-```
+| Package | What Claude builds |
+|---|---|
+| `threejs-immersive-site` | Full Three.js site — GSAP scroll, GPU-instanced particles, GLSL shader transitions, Vite + TypeScript |
+| `saas-dashboard` | React SaaS dashboard — sidebar, Recharts charts, auth layout, Zustand, dark mode |
+| `api-microservice` | Fastify/Express REST API — Zod validation, JWT/API-key auth, Docker, Vitest integration tests |
+| `react-component-library` | Vite lib mode — Storybook 8, Vitest + Testing Library, full npm publish config |
+| `cli-tool` | Node.js CLI — commander v12, chalk output, conf config, auto-update notifier |
 
 ---
 
-## Packages
+## Usage
 
-| Package | What it scaffolds |
-|---|---|
-| `threejs-immersive-site` | Full Three.js site — GSAP scroll, GPU-instanced particles, GLSL shader transitions, Vite |
-| `saas-dashboard` | React SaaS dashboard — sidebar, Recharts, auth layout, Zustand, dark mode |
-| `api-microservice` | Fastify/Express REST API — Zod validation, JWT/API-key auth, Docker, tests |
-| `react-component-library` | Vite lib mode — Storybook 8, Vitest, npm publish config |
-| `cli-tool` | Node.js CLI — commander v12, chalk, conf, auto-update notifier |
+```bash
+/forge list                          # browse all packages
+/forge search 3d                     # search by keyword
+/forge info threejs-immersive-site   # see full parameter schema
+
+# Scaffold a Three.js immersive site
+/forge run threejs-immersive-site pages='["Hero","About","Work","Contact"]' theme=cyberpunk
+
+# Scaffold a SaaS dashboard
+/forge run saas-dashboard appName="Acme" features='["Overview","Users","Billing","Settings"]'
+
+# Scaffold a REST API
+/forge run api-microservice serviceName=user-service authType=jwt
+
+# Scaffold a React component library
+/forge run react-component-library libraryName=spark-ui
+
+# Scaffold a CLI tool
+/forge run cli-tool cliName=deplo commands='["init","deploy","status","logs"]'
+```
 
 ---
 
 ## How It Works
 
-Each package is a directory in `packages/` containing:
+```
+/forge run <package> key=value ...
+        │
+        ▼
+  MCP Server validates params
+  against schema.json (JSON Schema draft-07)
+        │
+        ▼
+  Fills {{param}} slots in
+  prompt.md + constraints.md
+        │
+        ▼
+  Returns rendered prompt + constraints to Claude
+        │
+        ▼
+  Claude reads constraints first,
+  then executes the prompt immediately
+```
 
-- `prompt.md` — generative prompt template with `{{param}}` slots
-- `constraints.md` — rules Claude must follow when executing the prompt
-- `schema.json` — JSON Schema draft-07 for parameter validation
-- `meta.json` — package metadata (name, version, tags, author)
+Each package is a directory in `packages/` with 4 files:
 
-When you run `/forge run <package> key=value ...`:
-1. The MCP server validates your params against the JSON Schema
-2. Fills all `{{param}}` slots in the prompt and constraints templates
-3. Returns the rendered prompt + constraints to Claude
-4. Claude reads the constraints first, then executes the prompt immediately
+| File | Purpose |
+|---|---|
+| `prompt.md` | Generative template with `{{param}}` slots |
+| `constraints.md` | Rules Claude must follow during execution |
+| `schema.json` | JSON Schema draft-07 — validates + defaults params |
+| `meta.json` | Name, version, description, tags, author |
 
 ---
 
-## Contributing
+## Add Your Own Package
 
-Add your own packages — copy `packages/_template/`, fill in the 5 files, run `bash scripts/test-packages.sh`, open a PR.
+```bash
+cp -r packages/_template packages/my-package
+# fill in meta.json, schema.json, prompt.md, constraints.md, examples/
+bash scripts/test-packages.sh   # must pass before PR
+```
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for full guidelines.
 
 ---
 
-## License
+## Tech Stack
 
-MIT
+- **MCP Server** — TypeScript, `@modelcontextprotocol/sdk@1.29.0`, stdio transport
+- **Validation** — `ajv@8` (JSON Schema), `zod@4` (MCP tool inputs)
+- **Tests** — Vitest, 15 unit tests + 5 package render tests
+- **Plugin** — Claude Code native: slash command, agent, skill, SessionStart hook
+
+---
+
+<div align="center">
+
+**[⭐ Star on GitHub](https://github.com/Jumpinjaws/promptforge)** · **[Open an Issue](https://github.com/Jumpinjaws/promptforge/issues)** · **[Submit a Package](CONTRIBUTING.md)**
+
+MIT License · Built for [Claude Code](https://claude.ai/code)
+
+</div>
