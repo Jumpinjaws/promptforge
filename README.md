@@ -5,10 +5,12 @@
 **Reusable generative prompt packages for Claude Code.**  
 One command. Entire project architectures — scaffolded instantly.
 
+[![CI](https://github.com/Jumpinjaws/promptforge/actions/workflows/ci.yml/badge.svg)](https://github.com/Jumpinjaws/promptforge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen)](package.json)
 [![MCP](https://img.shields.io/badge/MCP-1.29.0-purple)](mcp-server/package.json)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-orange)](https://claude.ai/code)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 </div>
 
